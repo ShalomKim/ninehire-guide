@@ -223,6 +223,31 @@ th,td{padding:9px 12px}
 /* FAQ Q: 회색 */
 .faq .q{color:var(--sub)}
 @media (max-width:520px){.sn{width:20px;height:20px;font-size:12px}}
+
+/* v3: 5. 나인하이어 전환 준비 */
+.phase{font-size:14px;font-weight:700;color:var(--sub);margin:18px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.phase.first{margin-top:4px}
+.steps.go>li::before{color:var(--brand)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:16px}
+.opt h4{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.opt .flow{font-size:14px;color:var(--sub);background:var(--note-bg);border-radius:6px;padding:9px 11px;margin:0 0 12px}
+.opt dl{margin:0}
+.opt dt{font-size:14px;font-weight:700;margin-top:10px}
+.opt dt:first-child{margin-top:0}
+.opt dd{margin:4px 0 0;padding-left:14px;position:relative;font-size:15px}
+.opt dd::before{content:"";position:absolute;left:2px;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--sub)}
+.dom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:12px 0}
+.dom>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.dom code{font-family:inherit;font-weight:600;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.dom span{font-size:13.5px;color:var(--sub)}
+.dom .good{border-color:var(--brand);background:var(--brand-bg)}
+.dom .good code{color:var(--brand)}
+.dom .x{border:0;padding:0;align-self:center;color:var(--sub)}
+.more{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0}
+.more a{font-weight:600;font-size:15px}
+.more a::after{content:" →"}
+@media (max-width:620px){.opts,.dom{grid-template-columns:1fr}.dom .x{display:none}}
 </style>
 </head>
 <body>
@@ -239,6 +264,7 @@ th,td{padding:9px 12px}
   <div class="eyebrow">나인하이어 고객성공팀</div>
   <h1>그리팅 → 나인하이어 데이터 이관 안내</h1>
   <p class="lead">그리팅에서 사용하던 채용(포지션)·지원자 데이터를 나인하이어로 옮기는 과정을 안내합니다. 고객사에서는 이관 대상 채용(포지션)을 준비하고, 이관 후 적용할 설정을 회신해 주세요.</p>
+  <p class="lead" style="margin-top:10px">데이터 이관은 그리팅의 데이터 중 일부 항목을 이관 시점 기준으로 한 번, 나인하이어 형식에 맞게 바꿔 옮기는 작업입니다. 그리팅 화면에 보이던 그대로 옮겨지지 않으므로, 이관되는 항목과 형태는 <a href="#s4" data-open="s4">4. 이관 범위와 방식</a>에서 확인해 주세요. 나인하이어에서 포지션을 열고 지원자를 접수받는 전환 준비는 고객사에서 직접 진행해야 하며, 순서는 <a href="#s5" data-open="s5">5. 나인하이어 전환 준비</a>를 참고해 주세요.</p>
 
   <div class="key-banner">
     <b>이관은 한 번만 진행됩니다.</b>
@@ -455,7 +481,90 @@ Greeting 포지션 태그: 표시 / 표시하지 않음
 
 <!-- 5 -->
 <details class="sec" id="s5">
-  <summary><span class="num">5</span><span class="sec-title">유의 사항과 자주 묻는 질문<span class="sec-hint">이관 중·이후 유의 사항 · 이관 시점 · 준비 누락 · 첨부 파일</span></span><svg class="chev"><use href="#i-chev"/></svg></summary>
+  <summary><span class="num">5</span><span class="sec-title">나인하이어 전환 준비<span class="sec-hint">옮겨 가는 순서 · 진행 중인 지원자 관리 · 채용 홈페이지와 검색 노출</span></span><svg class="chev"><use href="#i-chev"/></svg></summary>
+  <div class="body">
+    <div class="sub">
+      <h3><span class="sn">1</span>나인하이어로 옮겨 가는 순서</h3>
+    <p>그리팅에서 진행 중인 채용이 있다면, 아래 순서로 나인하이어로 옮겨 가는 것을 권합니다.</p>
+    <p class="phase first">이관 전</p>
+    <ol class="steps">
+      <li><div><b>나인하이어 기본 세팅 완료</b><span class="who">채용 홈페이지, 사용자 초대 등</span></div></li>
+      <li><div><b>그리팅에서 진행 중인 채용과 같은 포지션을 나인하이어에 만들어 오픈</b></div></li>
+      <li><div><b>그리팅 채용 홈페이지에 접수 경로 이전 공지, 그리팅 접수 마감</b><span class="who">새 지원자는 나인하이어로 접수받습니다. 접수를 마감한 채용도 이관하려면 [보관함]으로 옮기지 말고 [사용 중인 공고]에 그대로 두어 주세요.</span></div></li>
+    </ol>
+    <p class="phase">이관</p>
+    <ol class="steps go" style="counter-reset:s 3">
+      <li><div><b>데이터 이관 진행</b></div></li>
+    </ol>
+    <p class="phase">이관 후</p>
+    <ol class="steps" style="counter-reset:s 4">
+      <li><div><b>모든 채용을 나인하이어에서 운영</b></div></li>
+    </ol>
+    <p class="aside">그리팅 이용 종료일을 먼저 확인하고, 그 전에 이관 결과 확인까지 마칠 수 있도록 일정을 잡아 주세요.</p>
+    </div>
+
+    <div class="sub">
+      <h3><span class="sn">2</span>그리팅에서 진행 중인 지원자 관리 방식</h3>
+    <p>위 순서대로 그리팅에서 진행 중인 채용과 같은 포지션을 나인하이어에 미리 열어 둔 상태를 전제로 합니다. 그리팅 접수를 마감한 뒤에도 전형이 진행 중인 지원자는, 아래 두 방식 중 하나로 이 나인하이어 포지션에서 이어서 관리할 수 있습니다.</p>
+    <div class="opts">
+      <div class="opt">
+        <h4>1) 그리팅에서 관리하다가, 이관 후 나인하이어에서 관리</h4>
+        <p class="flow">그리팅 접수 마감 → 이관 완료 전까지 그리팅에서 관리 → 이관 후 이관된 포지션의 지원자를 미리 열어 둔 나인하이어 포지션으로 이동</p>
+        <dl>
+          <dt>장점</dt>
+          <dd>지원자를 따로 등록하지 않아도 됩니다.</dd>
+          <dd>지원자 카드가 하나로 유지되고, 이동할 때 지원서도 함께 옮겨집니다. 이동할 단계도 선택할 수 있습니다.</dd>
+          <dt>단점</dt>
+          <dd>그리팅 접수 마감부터 이관 완료까지는 그리팅과 나인하이어를 함께 쓰게 됩니다.</dd>
+        </dl>
+      </div>
+      <div class="opt">
+        <h4>2) 나인하이어에 미리 등록해 관리</h4>
+        <p class="flow">그리팅 접수 마감 → 진행 중인 지원자를 미리 열어 둔 나인하이어 포지션에 등록 → 이후 나인하이어에서 관리 → 이관</p>
+        <dl>
+          <dt>장점</dt>
+          <dd>그리팅 접수 마감 직후부터 모든 지원자를 나인하이어 한 곳에서 관리합니다.</dd>
+          <dt>단점</dt>
+          <dd>진행 중인 지원자를 미리 열어 둔 나인하이어 포지션에 한 명씩 직접 등록해야 합니다.</dd>
+          <dd>이관 후 같은 지원자가 이관된 포지션(보관함, Greeting 태그)에도 기록으로 한 번 더 들어옵니다.</dd>
+        </dl>
+      </div>
+    </div>
+    </div>
+
+    <div class="sub">
+      <h3><span class="sn">3</span>채용 홈페이지와 검색 노출</h3>
+    <p><b>커스텀 도메인</b>은 회사가 가진 도메인을 나인하이어 채용 홈페이지 주소로 쓰는 것을 말합니다. 그리팅 기본 주소는 그리팅의 도메인이라 나인하이어에 연결할 수 없어, 회사 도메인을 준비하시길 권합니다.</p>
+    <div class="dom">
+      <div><code>○○.career.greetinghr.com</code><span>그리팅 기본 주소 · 그리팅 소유 도메인이라 나인하이어 연결 불가</span></div>
+      <div class="x" aria-hidden="true">→</div>
+      <div class="good"><code>recruit.회사도메인</code><span>예시 주소 · 회사 소유 도메인을 나인하이어 채용 홈페이지에 연결. 앞부분 recruit는 예시이며, careers 등 원하는 이름으로 정할 수 있습니다.</span></div>
+    </div>
+    <ul>
+      <li>회사 공식 주소라서 지원자가 믿고 들어옵니다.</li>
+      <li>검색엔진이 회사 사이트로 인식해 공용 도메인보다 검색 노출에 유리합니다.</li>
+      <li>나중에 채용 시스템을 바꿔도 같은 주소를 계속 쓸 수 있습니다.</li>
+    </ul>
+    <div class="co note"><svg><use href="#i-info"/></svg><div>
+      <p><b>그리팅에 회사 도메인을 연결해 쓰고 계셨다면</b> 같은 주소를 나인하이어 채용 홈페이지에 다시 연결할 수 있습니다. 다만 검색엔진에 그리팅에서 쓰던 기록이 남아 있어, 새 페이지가 검색에 반영되기까지 시간이 걸릴 수 있습니다.</p>
+    </div></div>
+    <p class="more"><a href="https://guide.ninehire.com/ko/articles/14684832-도메인-관리">커스텀 도메인 연결 방법 보기 (도메인 관리 가이드)</a></p>
+
+    <p style="margin-top:18px"><b>구글 서치콘솔 / 네이버 서치어드바이저</b></p>
+    <ul>
+      <li>검색엔진에 "이 사이트의 주인은 우리 회사"라고 등록하고, 새 사이트를 수집해 달라고 요청하는 도구입니다.</li>
+      <li>사이트 소유자 계정으로 등록하는 도구라서, 도메인을 가진 회사 계정으로 등록합니다.</li>
+      <li>검색에 잡히기까지는 보통 1~2주 이상 걸립니다.</li>
+      <li>회사 홈페이지나 채용 플랫폼에 걸린 채용 링크도 새 주소로 바꿔 주세요.</li>
+    </ul>
+    <p class="more"><a href="https://guide.ninehire.com/ko/articles/14684841-구글-서치콘솔">구글 서치콘솔 등록 가이드</a><a href="https://guide.ninehire.com/ko/articles/14684838-네이버-서치-어드바이저">네이버 서치어드바이저 등록 가이드</a></p>
+    </div>
+  </div>
+</details>
+
+<!-- 6 -->
+<details class="sec" id="s6">
+  <summary><span class="num">6</span><span class="sec-title">유의 사항과 자주 묻는 질문<span class="sec-hint">이관 중·이후 유의 사항 · 이관 시점 · 준비 누락 · 첨부 파일</span></span><svg class="chev"><use href="#i-chev"/></svg></summary>
   <div class="body">
     <div class="sub">
       <h3><span class="sn">1</span>이관 중·이후 유의 사항</h3>
@@ -471,7 +580,7 @@ Greeting 포지션 태그: 표시 / 표시하지 않음
     <div class="faq">
       <details>
         <summary><span class="q">Q</span>데이터 이관은 언제 실행하는 것이 가장 좋은가요?</summary>
-        <div class="a"><p>나인하이어에서 포지션 설정, 지원자 모집, 지원자 관리 준비를 마쳐 <b>그리팅을 더 이상 사용하지 않아도 되는 시점</b>에 이관하는 것이 가장 좋습니다.</p><p>이관은 한 번만 진행되기 때문에, 이관 중·이후에 그리팅에서 추가·변경된 데이터는 반영할 수 없습니다.</p></div>
+        <div class="a"><p>나인하이어에서 포지션 설정, 지원자 모집, 지원자 관리 준비를 마쳐 <b>그리팅을 더 이상 사용하지 않아도 되는 시점</b>에 이관하는 것이 가장 좋습니다.</p><p>이관은 한 번만 진행되기 때문에, 이관 중·이후에 그리팅에서 추가·변경된 데이터는 반영할 수 없습니다.</p><p>그리팅에서 진행 중인 채용이 있다면 <a href="#s5" data-open="s5">5. 나인하이어 전환 준비</a>를 참고해 주세요.</p></div>
       </details>
       <details>
         <summary><span class="q">Q</span>이관 준비 과정에서 특히 신경 써야 할 부분이 있나요?</summary>
